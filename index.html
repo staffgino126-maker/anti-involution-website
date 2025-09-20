@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>拒绝内卷 - 回归双休</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans SC', sans-serif;
+      background-color: #000;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    #particles-js {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .hero-section {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .hero-content {
+      z-index: 1;
+    }
+
+    .hero-title {
+      font-size: 5rem;
+      font-weight: 700;
+      background: -webkit-linear-gradient(45deg, #b0b0b0, #ffffff, #b0b0b0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradient-text 5s ease-in-out infinite;
+      letter-spacing: -0.05em;
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 3rem;
+      }
+    }
+
+    .hero-subtitle {
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: #a0a0a0;
+      margin-top: 1rem;
+      max-width: 600px;
+    }
+
+    @keyframes gradient-text {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .scroll-down {
+      position: absolute;
+      bottom: 3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #888;
+      font-weight: 300;
+      z-index: 1;
+    }
+
+    .scroll-down svg {
+      width: 24px;
+      height: 24px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-10px); }
+      60% { transform: translateY(-5px); }
+    }
+
+    .content-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8rem 2rem;
+      position: relative;
+    }
+
+    .card {
+      background: rgba(26, 26, 26, 0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 2rem;
+      padding: 4rem;
+      max-width: 1000px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border: 1px solid #333;
+      transform: translateY(50px);
+      opacity: 0;
+      transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .card.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .card .anim-item {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .card.is-visible .anim-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card.is-visible .anim-item:nth-child(1) { transition-delay: 0.2s; }
+    .card.is-visible .anim-item:nth-child(2) { transition-delay: 0.3s; }
+    .card.is-visible .anim-item:nth-child(3) { transition-delay: 0.4s; }
+
+
+    .card-icon {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 2rem;
+      background: linear-gradient(135deg, #444, #222);
+      border-radius: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .card-icon svg { width: 40px; height: 40px; }
+    .card-title { font-size: 3rem; font-weight: 700; margin-bottom: 1.5rem; }
+    .card-text { font-size: 1.25rem; font-weight: 300; color: #b0b0b0; line-height: 1.8; max-width: 650px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      width: 100%;
+      margin-top: 2rem;
+    }
+    .stat-item .stat-number {
+      font-size: 3.5rem;
+      font-weight: 700;
+    }
+    .stat-item .stat-label {
+      font-size: 1rem;
+      color: #a0a0a0;
+      margin-top: 0.5rem;
+    }
+
+    .final-cta { display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; }
+    .final-cta-title { font-size: 4rem; font-weight: 700; }
+
+    .vote-btn {
+      padding: 0.75rem 2rem;
+      border: 1px solid #555;
+      border-radius: 9999px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      background-color: transparent;
+      color: #fff;
+    }
+    .vote-btn:hover:not(:disabled) {
+      background-color: #fff;
+      color: #000;
+      border-color: #fff;
+    }
+    .vote-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    #vote-section.is-visible {
+      opacity: 1;
+      transition: opacity 1s ease 0.5s;
+    }
+
+    @media (max-width: 768px) {
+      .card { padding: 2.5rem; }
+      .card-title { font-size: 2.2rem; }
+      .card-text { font-size: 1.1rem; }
+      .final-cta-title { font-size: 2.5rem; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .stat-item:not(:first-child) { margin-top: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Hero Section -->
+<section class="hero-section">
+  <div id="particles-js"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">为生活，非为生存</h1>
+    <p class="hero-subtitle">我们来到这里，是为了体验生活，而不是把所有时间献给无尽的工作。是时候，对“内卷”说不了。</p>
+  </div>
+  <div class="scroll-down">
+    <span>探索更多</span>
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+    </svg>
+  </div>
+</section>
+
+<!-- Section 1: What is Involution -->
+<section class="content-section">
+  <div class="card">
+    <div class="card-icon anim-item">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c.251.023.501.05.75.082a.75.75 0 0 1 .75.75v5.714a2.25 2.25 0 0 0 .659 1.591l2.408 2.408a.75.75 0 0 0 1.06 0l2.408-2.408a2.25 2.25 0 0 0 .659-1.591V4.5a.75.75 0 0 1 .75-.75c.25-.032.5-.059.75-.082m-6 0a3.75 3.75 0 0 0-7.5 0v5.714a2.25 2.25 0 0 0 .659 1.591L5 14.5l2.408-2.408a2.25 2.25 0 0 0 .659-1.591V3.104Z" />
+      </svg>
+    </div>
+    <h2 class="card-title anim-item">什么是“内卷”？</h2>
+    <p class="card-text anim-item">它是一种非理性的内部竞争，导致个人“收益努力比”下降的现象。就像在电影院里，一个人为了看得更清楚站了起来，最后所有人都被迫站起来，但观影体验却变得更差了。</p>
+  </div>
+</section>
+
+<!-- Section 2: Importance of Weekends -->
+<section class="content-section">
+  <div class="card">
+    <div class="card-icon anim-item">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 9.563C9 9.252 9.252 9 9.563 9h4.874c.311 0 .563.252.563.563v4.874c0 .311-.252.563-.563.563H9.564A.562.562 0 0 1 9 14.437V9.564Z" />
+      </svg>
+    </div>
+    <h2 class="card-title anim-item">双休，是权利，更是必需</h2>
+    <p class="card-text anim-item">周末让我们有机会休息、充电，陪伴家人朋友，追求个人爱好。这不仅能提高创造力和工作效率，更是维持身心健康、享受多彩人生的基石。工作是为了更好地生活，而不是生活的全部。</p>
+  </div>
+</section>
+
+<!-- Section 3: Data facts -->
+<section class="content-section">
+  <div class="card">
+    <h2 class="card-title anim-item">数据不说谎</h2>
+    <p class="card-text anim-item">合理休息带来的不仅仅是愉悦，更是对个人与团队效率的巨大提升。</p>
+    <div class="stats-grid anim-item">
+      <div class="stat-item">
+        <span class="stat-number" data-goal="70">0</span>%
+        <div class="stat-label">创造力提升</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-goal="45">0</span>%
+        <div class="stat-label">职业倦怠感降低</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-goal="80">0</span>%
+        <div class="stat-label">身心健康改善</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA & Voting Section -->
+<section class="content-section final-cta">
+  <div id="final-card" class="card">
+    <h2 class="final-cta-title anim-item">你的时间和精力，无比珍贵。</h2>
+    <p class="hero-subtitle mt-8 anim-item">从今天起，用你的选择发出声音。</p>
+
+    <div id="vote-section" class="mt-12 w-full max-w-2xl text-left anim-item">
+      <div id="vote-buttons" class="flex justify-center gap-4">
+        <button id="support-dual-btn" class="vote-btn">👍 支持双休</button>
+        <button id="support-single-btn" class="vote-btn">👎 支持单休</button>
+      </div>
+      <div id="vote-results" class="mt-8 space-y-4">
+        <!-- Progress bar for Dual -->
+        <div>
+          <div class="flex justify-between mb-1 text-gray-300 font-medium">
+            <span>支持双休</span>
+            <span id="dual-percent">0%</span>
+          </div>
+          <div class="w-full bg-gray-700/50 rounded-full h-5 border border-gray-600">
+            <div id="dual-bar" class="bg-indigo-500 h-full rounded-full transition-all duration-1000 ease-out flex items-center justify-end pr-2 text-sm" style="width: 0%"></div>
+          </div>
+          <div class="text-right text-gray-400 text-sm mt-1"><span id="dual-count">0</span> 票</div>
+        </div>
+        <!-- Progress bar for Single -->
+        <div>
+          <div class="flex justify-between mb-1 text-gray-300 font-medium">
+            <span>支持单休</span>
+            <span id="single-percent">0%</span>
+          </div>
+          <div class="w-full bg-gray-700/50 rounded-full h-5 border border-gray-600">
+            <div id="single-bar" class="bg-pink-600 h-full rounded-full transition-all duration-1000 ease-out flex items-center justify-end pr-2 text-sm" style="width: 0%"></div>
+          </div>
+          <div class="text-right text-gray-400 text-sm mt-1"><span id="single-count">0</span> 票</div>
+        </div>
+      </div>
+      <p id="vote-message" class="text-center mt-6 text-yellow-400 font-medium"></p>
+    </div>
+  </div>
+</section>
+
+<!-- Scripts for animations and Firebase -->
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+<script type="module">
+  // Firebase Imports
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc, runTransaction, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // Particle JS background
+    particlesJS("particles-js", {
+      "particles": { "number": { "value": 80, "density": { "enable": true, "value_area": 800 } }, "color": { "value": "#ffffff" }, "shape": { "type": "circle" }, "opacity": { "value": 0.5, "random": false }, "size": { "value": 3, "random": true }, "line_linked": { "enable": true, "distance": 150, "color": "#ffffff", "opacity": 0.4, "width": 1 }, "move": { "enable": true, "speed": 2, "direction": "none", "out_mode": "out" } },
+      "interactivity": { "detect_on": "canvas", "events": { "onhover": { "enable": true, "mode": "grab" }, "onclick": { "enable": true, "mode": "push" }, "resize": true }, "modes": { "grab": { "distance": 140, "line_linked": { "opacity": 1 } } } },
+      "retina_detect": true
+    });
+
+    // Intersection Observer for animations
+    const animatedItems = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+
+          const numbers = entry.target.querySelectorAll('.stat-number');
+          if(numbers.length > 0) {
+            numbers.forEach(num => {
+              animateValue(num, 0, num.dataset.goal, 2000);
+            });
+          }
+
+          // No unobserve needed if we want re-animations
+        }
+      });
+    }, { threshold: 0.2 });
+
+    animatedItems.forEach(item => observer.observe(item));
+
+    function animateValue(obj, start, end, duration) {
+      let startTimestamp = null;
+      const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        obj.innerHTML = Math.floor(progress * (end - start) + start);
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          obj.innerHTML = end;
+        }
+      };
+      window.requestAnimationFrame(step);
+    }
+
+    // --- Firebase Voting Logic ---
+    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-anti-involution-app';
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    async function initAuth() {
+      try {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+      } catch (error) {
+        console.error("Authentication Error:", error);
+      }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        setupVoting();
+      }
+    });
+
+    initAuth();
+
+    async function setupVoting() {
+      const supportDualBtn = document.getElementById('support-dual-btn');
+      const supportSingleBtn = document.getElementById('support-single-btn');
+      const voteMessage = document.getElementById('vote-message');
+      const pollRef = doc(db, `/artifacts/${appId}/public/data/votes`, 'poll');
+
+      // Ensure the poll document exists
+      const docSnap = await getDoc(pollRef);
+      if (!docSnap.exists()) {
+        await setDoc(pollRef, { support_dual: 0, support_single: 0 });
+      }
+
+      // Listen for real-time updates
+      onSnapshot(pollRef, (doc) => {
+        updateUI(doc.data());
+      });
+
+      const disableButtons = () => {
+        supportDualBtn.disabled = true;
+        supportSingleBtn.disabled = true;
+        voteMessage.textContent = "感谢你的参与！";
+      };
+
+      if (localStorage.getItem('hasVoted-' + appId) === 'true') {
+        disableButtons();
+      }
+
+      const handleVote = async (option) => {
+        if (localStorage.getItem('hasVoted-' + appId) === 'true') {
+          return;
+        }
+
+        disableButtons();
+        localStorage.setItem('hasVoted-' + appId, 'true');
+
+        try {
+          await runTransaction(db, async (transaction) => {
+            const pollDoc = await transaction.get(pollRef);
+            if (!pollDoc.exists()) {
+              throw "Document does not exist!";
+            }
+            const newCount = (pollDoc.data()[option] || 0) + 1;
+            transaction.update(pollRef, { [option]: newCount });
+          });
+        } catch (e) {
+          console.error("Transaction failed: ", e);
+          // Re-enable if transaction fails and remove local storage flag
+          localStorage.removeItem('hasVoted-' + appId);
+          supportDualBtn.disabled = false;
+          supportSingleBtn.disabled = false;
+          voteMessage.textContent = "投票失败，请重试。";
+        }
+      };
+
+      supportDualBtn.addEventListener('click', () => handleVote('support_dual'));
+      supportSingleBtn.addEventListener('click', () => handleVote('support_single'));
+    }
+
+    function updateUI(data) {
+      if (!data) return;
+      const dualCount = data.support_dual || 0;
+      const singleCount = data.support_single || 0;
+      const total = dualCount + singleCount;
+
+      const dualPercent = total === 0 ? 0 : Math.round((dualCount / total) * 100);
+      const singlePercent = total === 0 ? 0 : 100 - dualPercent;
+
+      document.getElementById('dual-count').textContent = dualCount;
+      document.getElementById('single-count').textContent = singleCount;
+
+      document.getElementById('dual-percent').textContent = `${dualPercent}%`;
+      document.getElementById('single-percent').textContent = `${singlePercent}%`;
+
+      document.getElementById('dual-bar').style.width = `${dualPercent}%`;
+      document.getElementById('single-bar').style.width = `${singlePercent}%`;
+    }
+  });
+</script>
+</body>
+</html>
+
